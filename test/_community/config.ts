@@ -1,5 +1,6 @@
+import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'path'
 
 import { buildConfigWithDefaults } from '../buildConfigWithDefaults.js'
@@ -11,14 +12,23 @@ import { MenuGlobal } from './globals/Menu/index.js'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const sqliteUrl =
+  process.env.SQLITE_URL ||
+  process.env.DATABASE_URL ||
+  pathToFileURL(path.resolve(dirname, 'payload.db')).href
+
 export default buildConfigWithDefaults({
   // ...extend config here
-  collections: [PostsCollection, MediaCollection],
   admin: {
     importMap: {
       baseDir: path.resolve(dirname),
     },
   },
+  collections: [PostsCollection, MediaCollection],
+  db: sqliteAdapter({
+    autoIncrement: true,
+    client: { url: sqliteUrl },
+  }),
   editor: lexicalEditor({}),
   globals: [
     // ...add more globals here

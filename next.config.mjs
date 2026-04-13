@@ -14,7 +14,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 const config = withBundleAnalyzer(
   withPayload(
     {
-      cacheComponents: process.env.PAYLOAD_CACHE_COMPONENTS === 'true',
+      cacheComponents: true,
       basePath: process.env?.NEXT_BASE_PATH || undefined,
       typescript: {
         ignoreBuildErrors: true,
